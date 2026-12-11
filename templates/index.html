@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная 3 - Изменение яркости</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Подключение reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Изменение яркости изображения</h1>
+        <form action="/process" method="post" enctype="multipart/form-data">
+            <fieldset>
+                <legend>Параметры обработки</legend>
+                
+                <label for="file">Выберите изображение:</label>
+                <input type="file" name="file" accept="image/*" required><br><br>
+                
+                <label for="brightness">Коэффициент яркости (например, 1.5 или 0.5):</label>
+                <input type="number" name="brightness" step="0.1" value="1.5" required><br><br>
+                
+                <!-- Капча -->
+                <div class="g-recaptcha" data-sitekey="6LfUZUUuAAAAAN_DIWU6u7oBIGJf5twPQ3vXrjfG"></div>
+                <br>
+                
+                <button type="submit">Обработать</button>
+            </fieldset>
+        </form>
+    </div>
+</body>
+</html>

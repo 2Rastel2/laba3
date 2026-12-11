@@ -1,0 +1,12 @@
+.vs/
+*.vsidx
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+.idea/
+
+.DS_Store
+Thumbs.db

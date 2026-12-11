@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Результат обработки</h1>
+        
+        <fieldset>
+            <legend>Изображения</legend>
+            <table>
+                <tr>
+                    <th>Исходное</th>
+                    <th>Измененное</th>
+                </tr>
+                <tr>
+                    <td><img src="{{ orig_img }}" alt="Оригинал" style="max-width: 300px;"></td>
+                    <td><img src="{{ res_img }}" alt="Результат" style="max-width: 300px;"></td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <fieldset>
+            <legend>Графики распределения цветов</legend>
+            <table>
+                <tr>
+                    <th>Исходное</th>
+                    <th>Измененное</th>
+                </tr>
+                <tr>
+                    <td><img src="{{ hist_orig }}" alt="Гистограмма 1" style="max-width: 400px;"></td>
+                    <td><img src="{{ hist_res }}" alt="Гистограмма 2" style="max-width: 400px;"></td>
+                </tr>
+            </table>
+        </fieldset>
+        
+        <br>
+        <a href="/">Вернуться на главную</a>
+    </div>
+</body>
+</html>
