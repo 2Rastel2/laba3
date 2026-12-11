@@ -42,7 +42,7 @@ def create_histogram(image_array, filename):
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html")
 
 @app.post("/process", response_class=HTMLResponse)
 async def process_image(
@@ -87,13 +87,16 @@ async def process_image(
     create_histogram(new_img_array, "hist_result.png")
 
     # 4. Возвращаем результат
-    return templates.TemplateResponse("result.html", {
-        "request": request,
-        "orig_img": "/static/original.jpg",
-        "res_img": "/static/result.jpg",
-        "hist_orig": "/static/hist_original.png",
-        "hist_res": "/static/hist_result.png"
-    })
+    return templates.TemplateResponse(
+        request=request, 
+        name="result.html", 
+        context={
+            "orig_img": "/static/original.jpg",
+            "res_img": "/static/result.jpg",
+            "hist_orig": "/static/hist_original.png",
+            "hist_res": "/static/hist_result.png"
+        }
+    )
 
 if __name__ == "__main__":
     import uvicorn
